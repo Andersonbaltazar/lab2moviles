@@ -1,0 +1,122 @@
+class Veiculo {
+  String marca;
+  String modelo;
+  int amo;
+
+  Veiculo({
+    required this.marca,
+    required this.modelo,
+    required this.amo,
+  });
+  
+  void exibir(){
+    print("este es de la  $marca y del $modelo cunetra con $amo años");
+  }
+ }
+
+class Auto extends Veiculo {
+  String combustible;
+  
+    Auto({
+    required String marca,
+    required String modelo,
+    required int amo,
+    required this.combustible,
+  }) : super(marca: marca, modelo: modelo, amo: amo);
+
+
+  @override
+  void exibir() {
+    print("el auto es $marca, este es el modleo $modelo y del año $amo y usa $combustible.");
+  }
+}
+
+void main() {
+  
+  final veiculo = Veiculo(marca: 'Toyota', modelo: "rangue", amo: 2025);
+  veiculo.exibir();
+
+  final auto = Auto(marca: 'Ferrari', modelo: "F1", amo: 2000, combustible:"gasolina");
+  auto.exibir();
+}
+------------------------------------------
+class Vehiculo {
+  String marca;
+  String modelo;
+  int anio;
+
+  Vehiculo(this.marca, this.modelo, this.anio);
+
+  void mostrarDetalles() {
+    print('Marca: $marca, Modelo: $modelo, Año: $anio');
+  }
+}
+
+class Auto extends Vehiculo {
+  String tipoCombustible;
+
+  Auto(String marca, String modelo, int anio, this.tipoCombustible)
+      : super(marca, modelo, anio);
+
+  Auto.electrico(String marca, String modelo, int anio)
+      : this(marca, modelo, anio, "Eléctrico");
+
+  @override
+  void mostrarDetalles() {
+    super.mostrarDetalles();
+    print('Tipo de Combustible: $tipoCombustible');
+  }
+}
+
+void main() {
+  var autoElectrico = Auto.electrico('Tesla', 'Model S', 2023);
+  autoElectrico.mostrarDetalles();
+}
+--------------------------
+// Clase abstracta Empleado
+abstract class Empleado {
+  String nombre;
+  double salario;
+
+  Empleado(this.nombre, this.salario);
+
+  void mostrarDatos() {
+    print('Nombre: $nombre, Salario: \$$salario');
+  }
+
+  double calcularBonificacion();
+}
+
+// Subclase Gerente
+class Gerente extends Empleado {
+  Gerente(String nombre, double salario) : super(nombre, salario);
+
+  @override
+  double calcularBonificacion() {
+    return salario * 0.10;
+  }
+}
+
+// Subclase Operario
+class Operario extends Empleado {
+  Operario(String nombre, double salario) : super(nombre, salario);
+
+  @override
+  double calcularBonificacion() {
+    return salario * 0.05;
+  }
+}
+
+void main() {
+  var gerente1 = Gerente('Carlos', 5000.0);
+  var operario1 = Operario('Ana', 2500.0);
+
+  print(' Detalles del Gerente');
+  gerente1.mostrarDatos();
+  print('Bonificación: \$${gerente1.calcularBonificacion()}');
+  print('');
+
+  print('Detalles del Operario');
+  operario1.mostrarDatos();
+  print('Bonificación: \$${operario1.calcularBonificacion()}');
+}
